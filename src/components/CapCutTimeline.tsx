@@ -15,7 +15,7 @@ import type {
 import { getProjectDuration } from '../lib/mediaUtils';
 import { perfMonitor } from '../lib/perfMonitor';
 import { FilmstripCanvas } from './FilmstripCanvas';
-import { FilmstripCanvas } from './FilmstripCanvas';
+
 
 export type SelectionTarget =
   | { kind: 'clip'; id: string }
