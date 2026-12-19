@@ -1,0 +1,52 @@
+name: Validate and Build Kinetix Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-build:
+    name: TypeScript check and production PWA build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+
+      - name: TypeScript validation
+        run: bun run lint
+
+      - name: Build production PWA
+        run: bun run build
+
+      - name: Verify build output
+        run: |
+          test -s dist/index.html
+          test -s dist/manifest.webmanifest
+          echo "Production PWA output verified."
+
+      - name: Upload production build
+        uses: actions/upload-artifact@v4
+        with:
+          name: kinetix-studio-web-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
