@@ -1,0 +1,6 @@
+{
+  "name": "Kinetix Studio",
+  "description": "Mobile-first AI video and photo editor PWA with multi-track timeline, color grading, Urdu/English/Hindi auto captions, and local MP4 export.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
